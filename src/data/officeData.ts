@@ -13,7 +13,7 @@ export const office = {
   architectName: '윤정선',
   architectRole: '대표 건축사',
   phoneDisplay: '031-946-1695',
-  regionSummary: '서울 전 지역 · 경기 북부(고양/일산, 파주, 의정부, 양주 등)',
+  regionSummary: '서울 전 지역 · 경기 북부(고양/일산, 파주, 의정부 등)',
 }
 
 export const architectLine = `${office.architectRole} ${office.architectName}`
@@ -80,7 +80,7 @@ export const specialties: Specialty[] = [
     id: 'permit',
     title: '건축 설계 · 용도변경 · 대수선 인허가',
     points: [
-      '근린생활시설, 다가구·다세대, 상가주택 건축 설계',
+      '단독·다가구·상가주택부터 근린생활시설까지, 전 용도 건축 설계',
       '매매·임대차 전 필수인 건축물 용도변경 및 표시변경 인허가',
     ],
   },
@@ -119,6 +119,8 @@ export type DiagnosisStep = {
   hint: string
   resultTitle: string
   multiple: boolean
+  /** 비어 있을 때 카드에 띄울 안내. 없으면 단일/복수 기본 문구를 씁니다. */
+  emptyHint?: string
   options: DiagnosisOption[]
 }
 
@@ -127,7 +129,7 @@ export const diagnosisSection = {
   eyebrow: '1분 자가진단',
   title: '위반건축물 1분 자가진단 & 상담 예약',
     description:
-    '소재지, 용도, 해당 사항과 면적·시점을 고르면 상담 전에 볼 점과 준비 서류를 안내합니다. 고르신 내용은 상담 신청에 자동으로 들어갑니다.',
+    '소재지, 건물 유형, 해당 사항과 면적·사용승인일을 고르면 상담 전에 볼 점과 준비 서류를 안내합니다. 고르신 내용은 상담 신청에 자동으로 들어갑니다.',
   incompletePrefix: '결과를 보려면 다음 항목을 선택해 주세요: ',
   missingSingleHint: '※ 항목을 1개 선택해 주세요.',
   missingMultipleHint: '※ 해당 사항을 1개 이상 선택해 주세요.',
@@ -193,34 +195,41 @@ export const diagnosisSteps: DiagnosisStep[] = [
   {
     id: 'buildingUse',
     stepLabel: 'Step 2',
-    title: '건물 주용도 선택',
-    hint: '건물의 주된 용도를 하나 선택해 주세요.',
-    resultTitle: '용도에서 먼저 볼 점',
-    multiple: false,
+    title: '건물 유형 선택',
+    hint: '해당하는 건물 유형을 모두 선택해 주세요.',
+    resultTitle: '건물 유형에서 먼저 볼 점',
+    multiple: true,
+    emptyHint: '※ 항목을 1개 이상 선택해 주세요.',
     options: [
       {
-        id: 'detached',
-        label: '단독·다가구주택',
+        id: 'detached-house',
+        label: '단독주택',
         checkpoint:
-          '단독·다가구는 실제 가구 수, 주차장, 피난 계단이 위반과 대수선 판단의 기준이 됩니다. 대장의 가구 수와 현재 쓰는 현황을 비교합니다.',
+          '단독주택은 가구 수, 주차장, 피난 계단이 위반과 대수선 판단의 기준이 됩니다. 건축물대장의 용도·면적과 현재 쓰는 현황을 비교합니다.',
       },
       {
-        id: 'multi',
-        label: '다세대·빌라',
+        id: 'multi-household',
+        label: '다가구주택',
         checkpoint:
-          '다세대·빌라는 전유 부분과 공용 부분 중 어디가 위반인지에 따라 동의와 신청 주체가 달라집니다. 표제부와 전유부를 나눠 검토합니다.',
+          '다가구주택은 실제 가구 수와 주차장, 출입 동선이 핵심입니다. 대장상 가구 수와 현장에서 나뉜 가구를 대조합니다.',
       },
       {
-        id: 'commercial',
-        label: '상가·근린생활시설',
+        id: 'multi-family',
+        label: '다세대주택',
         checkpoint:
-          '상가·근린생활시설은 영업 중인 용도와 대장 용도가 다른 경우가 많습니다. 매매·임대차 전이라면 용도변경 또는 표시변경이 필요한지 먼저 가립니다.',
+          '다세대주택은 전유 부분과 공용 부분 중 어디가 위반인지에 따라 동의와 신청 주체가 달라집니다. 표제부와 전유부를 나눠 검토합니다.',
       },
       {
-        id: 'other',
-        label: '창고·공장·기타',
+        id: 'neighborhood',
+        label: '근린생활시설',
         checkpoint:
-          '창고·공장 등은 그 용도지역에서 허용되는 용도와 증축 한도가 먼저입니다. 용도가 애매하면 실제 사용 형태를 사진으로 정리한 뒤 법규를 적용합니다.',
+          '근린생활시설은 영업 중인 용도와 대장 용도가 다른 경우가 많습니다. 매매·임대차 전이라면 용도변경 또는 표시변경이 필요한지 먼저 가립니다.',
+      },
+      {
+        id: 'house',
+        label: '주택',
+        checkpoint:
+          '주택으로 적힌 건물은 대장의 세부 용도와 실제 사용 형태를 먼저 나눕니다. 단독·다가구·다세대 중 어디에 가까운지에 따라 검토 기준이 달라집니다.',
       },
     ],
   },
@@ -234,9 +243,9 @@ export const diagnosisSteps: DiagnosisStep[] = [
     options: [
       {
         id: 'extension',
-        label: '무단 증축·옥탑·베란다',
+        label: '무단 증축(옥탑, 발코니)',
         checkpoint:
-          '무단 증축·옥탑·베란다는 초과 면적, 구조 안전, 일조와 높이제한 저촉을 함께 봅니다. 철거 없이 추인이 가능한지, 일부만 가능한지를 나눕니다.',
+          '무단 증축(옥탑, 발코니)은 초과 면적, 구조 안전, 일조와 높이제한 저촉을 함께 봅니다. 철거 없이 추인이 가능한지, 일부만 가능한지를 나눕니다.',
       },
       {
         id: 'use-change',
@@ -249,12 +258,6 @@ export const diagnosisSteps: DiagnosisStep[] = [
         label: '대수선·가구수 증가',
         checkpoint:
           '벽체 철거, 계단 변경, 가구 수 증가는 대수선이나 용도변경에 해당할 수 있습니다. 허가 대상인지 신고 대상인지에 따라 도면 범위가 달라집니다.',
-      },
-      {
-        id: 'demolition',
-        label: '해체·철거 감리 문의',
-        checkpoint:
-          '해체·철거는 건축물관리법상 해체감리 대상인지 먼저 확인합니다. 대상이면 감리자 지정, 해체 계획, 현장 안전 순서로 진행합니다.',
       },
       {
         id: 'unsure',
@@ -301,40 +304,28 @@ export const diagnosisSteps: DiagnosisStep[] = [
   {
     id: 'violationPeriod',
     stepLabel: 'Step 5',
-    title: '위반이 이루어진 대략적인 시점',
-    hint: '구청에 적발된 날이 아니라, 증축·용도변경 등이 실제로 이루어진 때를 기준으로 하나 선택해 주세요.',
-    resultTitle: '위반 시점에 대한 참고',
+    title: '사용승인일',
+    hint: '건축물대장의 사용승인일을 기준으로 하나 선택해 주세요.',
+    resultTitle: '사용승인일에 대한 참고',
     multiple: false,
     options: [
       {
-        id: 'within-1-year',
-        label: '1년 이내',
+        id: 'approved-before-2024',
+        label: '2023년 12월 31일 이전',
         checkpoint:
-          '최근 1년 안의 증축·용도변경은 현재 법령과 조례를 기준으로 봅니다. 구청 적발일보다 실제 공사·사용 시작 시점이 중요하므로, 기억나는 계절이나 공사 업체가 있으면 상담 때 알려 주세요.',
+          '사용승인일이 2023년 12월 31일 이전인 건축물은 승인 당시 기준과 현재 기준을 구분해 봅니다. 사용승인일, 실제 증축·용도변경 시점, 구청 적발일을 따로 대조합니다.',
       },
       {
-        id: 'years-1-to-5',
-        label: '1~5년 전',
+        id: 'approved-after-2024',
+        label: '2024년 01월 01일 이후',
         checkpoint:
-          '1~5년 전 공사는 당시 법령과 지금 법령을 구분해 봅니다. 구청 적발일은 참고만 하고, 증축·용도변경이 실제로 끝난 시점을 기준으로 추인 가능 범위를 검토합니다.',
-      },
-      {
-        id: 'over-5-years',
-        label: '5년 이상 전',
-        checkpoint:
-          '5년 이상 지난 위반은 공사 당시 기준과 현재 기준이 다를 수 있습니다. 적발 문서의 날짜와 실제 공사 시점을 따로 대조하고, 오래된 부분부터 현황을 나눕니다.',
-      },
-      {
-        id: 'period-unknown',
-        label: '모름 / 확인 필요',
-        checkpoint:
-          '시점을 모르셔도 상담은 가능합니다. 건축물대장의 변경 이력과 현장 마감, 사진으로 대략적인 시기를 좁히고, 구청 적발일과 실제 공사 시점은 구분해 안내합니다.',
+          '사용승인일이 2024년 1월 1일 이후인 건축물은 현재 법령과 조례를 기준으로 봅니다. 사용승인 이후에 이루어진 증축·용도변경인지부터 확인합니다.',
       },
     ],
   },
 ]
 
-/** 결과 카드의 세 가지 검토 포인트로 쓰는 단계. 면적과 위반 시점은 참고 문구로 따로 보여 줍니다. */
+/** 결과 카드의 세 가지 검토 포인트로 쓰는 단계. 면적과 사용승인일은 참고 문구로 따로 보여 줍니다. */
 export const summaryStepIds = ['location', 'buildingUse', 'issues'] as const satisfies readonly StepId[]
 
 export const noteStepIds = ['scale', 'violationPeriod'] as const satisfies readonly StepId[]

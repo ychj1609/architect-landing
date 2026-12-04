@@ -218,9 +218,10 @@ export function Diagnosis() {
                   <p className="font-serif text-base font-semibold text-gold">{step.stepLabel}</p>
                   {isMissing && (
                     <p className="mt-2 text-base font-semibold text-amber-800">
-                      {step.multiple
-                        ? diagnosisSection.missingMultipleHint
-                        : diagnosisSection.missingSingleHint}
+                      {step.emptyHint ??
+                        (step.multiple
+                          ? diagnosisSection.missingMultipleHint
+                          : diagnosisSection.missingSingleHint)}
                     </p>
                   )}
                   <h3 id={`step-title-${step.id}`} className="mt-1 font-serif text-2xl font-semibold">
@@ -328,7 +329,7 @@ export function Diagnosis() {
                       ))}
                     </ul>
                   )}
-                  {item.step.id === 'issues' && item.options.length > 1 && (
+                  {item.step.multiple && item.options.length > 1 && (
                     <p className="mt-4 text-lg leading-relaxed text-gold-deep">
                       {diagnosisSection.result.multiIssueNote}
                     </p>
