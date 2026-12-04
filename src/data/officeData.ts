@@ -341,9 +341,10 @@ export const consultationForm = {
   memoPlaceholder: '주소 동·호, 구청 통보 여부, 기타 궁금한 내용을 자유롭게 적어 주세요. 없으시면 비워 두셔도 됩니다.',
   summaryTitle: '상담에 포함되는 진단 내용',
   submitLabel: '건축사에게 진단 내역 보내고 상담 신청하기',
-  submittingLabel: '보내는 중입니다',
+  submittingLabel: '전송 중...',
   requiredHint: '성함과 연락처를 입력해 주세요.',
   phoneInvalid: '연락처는 숫자와 하이픈으로 입력해 주세요.',
+  retryHint: '전송이 완료되지 않았습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.',
 }
 
 export const consultationSuccess = {
@@ -377,16 +378,6 @@ export const messageTemplate = {
   fieldLine: '{label}: {value}',
   bullet: '- ',
   valueSeparator: ', ',
-}
-
-export const submissionKeys = {
-  office: '사무소',
-  architect: '담당 건축사',
-  officePhone: '사무소 전화',
-  source: '접수 경로',
-  sourceValue: '원페이지 자가진단',
-  submittedAt: '접수 시각',
-  message: '상담 내용 전문',
 }
 
 export const footer = {

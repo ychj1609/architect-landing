@@ -80,8 +80,10 @@ export function Diagnosis() {
   const complete = selections.every((item) => item.options.length > 0)
   const showResult = resultVisible && complete
   const answers: Answer[] = selections.map((item) => ({
+    stepId: item.step.id,
     title: item.step.title,
     labels: item.options.map((option) => option.label),
+    checkpoints: item.options.map((option) => option.checkpoint),
   }))
   const summarySteps = summaryStepIds.flatMap((id) => {
     const found = selections.find((item) => item.step.id === id)
@@ -153,6 +155,16 @@ export function Diagnosis() {
       setPhase('done')
       requestAnimationFrame(() => {
         document.getElementById('consult-success')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        })
+      })
+    } catch {
+      setDelivery(null)
+      setPhase('editing')
+      setFormError(consultationForm.retryHint)
+      requestAnimationFrame(() => {
+        document.getElementById('consult-form')?.scrollIntoView({
           behavior: 'smooth',
           block: 'center',
         })
