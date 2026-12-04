@@ -4,11 +4,11 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Specialties } from './components/Specialties'
-import { architectLine, office, shareMeta } from './data/officeData'
+import { shareMeta } from './data/officeData'
 
 export default function App() {
   useEffect(() => {
-    document.title = `${office.name} · ${architectLine}`
+    document.title = shareMeta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', shareMeta.description)
   }, [])
 
