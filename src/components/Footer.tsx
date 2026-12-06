@@ -5,7 +5,16 @@ export function Footer() {
   return (
     <footer className="bg-navy text-white print:hidden">
       <div className="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-16">
-        <p className="font-serif text-2xl font-semibold">{office.name}</p>
+        <div className="flex items-center gap-3">
+          <img
+            src="/logo.png"
+            alt=""
+            width={562}
+            height={747}
+            className="h-14 w-auto shrink-0 bg-transparent object-contain"
+          />
+          <p className="font-serif text-2xl font-semibold">{office.name}</p>
+        </div>
         <p className="mt-4 text-lg leading-relaxed">
           {architectLine}
           <span className="mx-2 text-gold-fill" aria-hidden>

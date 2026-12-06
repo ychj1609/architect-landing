@@ -12,14 +12,13 @@ export function Header() {
       </a>
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-3 sm:px-8">
         <a href="#hero" className="flex min-w-0 items-center gap-2.5 text-navy">
-          <span
-            aria-hidden
-            className="flex h-9 w-9 shrink-0 items-end justify-center gap-0.5 rounded-md bg-navy px-1.5 pb-1.5 pt-2"
-          >
-            <span className="h-3 w-1 bg-gold-fill" />
-            <span className="h-5 w-1 bg-white" />
-            <span className="h-4 w-1 bg-gold-fill" />
-          </span>
+          <img
+            src="/logo.png"
+            alt=""
+            width={562}
+            height={747}
+            className="h-9 w-auto shrink-0 bg-transparent object-contain"
+          />
           <span className="font-serif text-lg font-semibold leading-tight sm:text-xl">
             {office.name}
           </span>
