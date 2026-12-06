@@ -28,8 +28,10 @@ export const shareMeta = {
 }
 
 export const header = {
-  callLabel: '전화 상담',
+  callLabel: '전화상담',
+  callHint: '건축 전 분야',
   diagnosisLabel: '5항목 간단상담',
+  diagnosisHint: '위반건축물 양성화',
   skipLabel: '5항목 간단상담으로 이동',
   navLabel: '주요 이동',
 }
@@ -128,7 +130,8 @@ export const diagnosisSection = {
   id: 'diagnosis',
   eyebrow: '5항목 간단상담',
   title: '5항목 간단상담',
-  description: '5가지 핵심 정보만 선택해 남겨주시면 대표 건축사가 검토 후 연락드립니다.',
+  description:
+    '위반건축물 양성화 관련 5가지 핵심 현황만 남겨주시면 대표 건축사가 검토 후 연락드립니다.',
   incompletePrefix: '상담 신청으로 이어가려면 다음 항목을 선택해 주세요: ',
   missingSingleHint: '※ 항목을 1개 선택해 주세요.',
   missingMultipleHint: '※ 해당 사항을 1개 이상 선택해 주세요.',

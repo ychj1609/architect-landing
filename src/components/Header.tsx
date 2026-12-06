@@ -23,18 +23,24 @@ export function Header() {
             {office.name}
           </span>
         </a>
-        <nav className="ml-auto flex flex-wrap justify-end gap-2" aria-label={header.navLabel}>
+        <nav
+          className="ml-auto flex flex-wrap items-stretch justify-end gap-2 max-[380px]:basis-full"
+          aria-label={header.navLabel}
+        >
           <PhoneLink
-            className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg bg-gold-deep px-3.5 py-2 text-base font-semibold text-white hover:bg-[#8a5e16]"
-            ariaLabel={`${header.callLabel} ${office.phoneDisplay}`}
+            className="inline-flex min-h-14 min-w-[7.5rem] flex-col items-center justify-center whitespace-nowrap rounded-lg bg-gold-deep px-2.5 py-1.5 text-center leading-none text-white hover:bg-[#8a5e16] sm:min-w-[8.5rem] sm:px-3.5"
+            ariaLabel={`${header.callLabel}, ${header.callHint}, ${office.phoneDisplay}`}
           >
-            {header.callLabel}
+            <span className="text-sm font-semibold sm:text-base">{header.callLabel}</span>
+            <span className="mt-0.5 text-xs font-medium leading-none text-white/80">{header.callHint}</span>
           </PhoneLink>
           <a
             href={`#${diagnosisSection.id}`}
-            className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg border-2 border-navy px-3.5 py-2 text-base font-semibold text-navy hover:bg-navy hover:text-white"
+            className="inline-flex min-h-14 min-w-[7.5rem] flex-col items-center justify-center whitespace-nowrap rounded-lg border-2 border-navy px-2.5 py-1.5 text-center leading-none text-navy hover:bg-navy hover:text-white sm:min-w-[8.5rem] sm:px-3.5"
+            aria-label={`${header.diagnosisLabel}, ${header.diagnosisHint}`}
           >
-            {header.diagnosisLabel}
+            <span className="text-sm font-semibold sm:text-base">{header.diagnosisLabel}</span>
+            <span className="mt-0.5 text-xs font-medium leading-none opacity-80">{header.diagnosisHint}</span>
           </a>
         </nav>
       </div>

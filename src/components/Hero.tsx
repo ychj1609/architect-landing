@@ -1,4 +1,4 @@
-import { diagnosisSection, hero, office } from '../data/officeData'
+import { diagnosisSection, header, hero, office } from '../data/officeData'
 import { PhoneLink } from './PhoneLink'
 
 export function Hero() {
@@ -35,9 +35,11 @@ export function Hero() {
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-stretch">
               <a
                 href={`#${diagnosisSection.id}`}
-                className="inline-flex min-h-14 w-full items-center justify-center rounded-xl bg-gold-fill px-6 py-4 text-center text-lg font-semibold leading-snug text-navy hover:brightness-105 sm:w-auto sm:min-w-[18rem]"
+                className="inline-flex min-h-14 w-full flex-col items-center justify-center whitespace-nowrap rounded-xl bg-gold-fill px-6 py-3 text-center leading-none text-navy hover:brightness-105 sm:w-auto sm:min-w-[18rem]"
+                aria-label={`${hero.primaryCta}, ${header.diagnosisHint}`}
               >
-                {hero.primaryCta}
+                <span className="text-lg font-semibold">{hero.primaryCta}</span>
+                <span className="mt-1 text-xs font-medium leading-none opacity-80">{header.diagnosisHint}</span>
               </a>
               <PhoneLink
                 className="inline-flex min-h-14 w-full flex-col items-center justify-center rounded-xl border-2 border-white/75 px-6 py-3 text-center hover:bg-white/10 sm:w-auto sm:min-w-[18rem]"
