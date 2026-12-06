@@ -14,7 +14,6 @@ export type Answer = {
   stepId: StepId
   title: string
   labels: string[]
-  checkpoints: string[]
 }
 
 /** Code.gs 가 읽는 키와 1:1 로 맞춘 접수 본문입니다. */
@@ -26,7 +25,6 @@ export type ConsultationPayload = {
   violationType: string[]
   area: string
   approvalDate: string
-  diagnosisResult: string
   message: string
 }
 
@@ -99,20 +97,6 @@ function labelsFor(draft: ConsultationDraft, stepId: StepId): string[] {
   return draft.answers.find((answer) => answer.stepId === stepId)?.labels ?? []
 }
 
-function buildDiagnosisResult(answers: Answer[]): string {
-  return answers
-    .map((answer) => {
-      const body = answer.labels
-        .map((label, index) => {
-          const checkpoint = answer.checkpoints[index]
-          return checkpoint ? `${label}\n${checkpoint}` : label
-        })
-        .join('\n')
-      return `${answer.title}\n${body}`
-    })
-    .join('\n\n')
-}
-
 export function buildPayload(draft: ConsultationDraft, message: string): ConsultationPayload {
   return {
     name: draft.clientName.trim(),
@@ -122,7 +106,6 @@ export function buildPayload(draft: ConsultationDraft, message: string): Consult
     violationType: labelsFor(draft, 'issues'),
     area: labelsFor(draft, 'scale')[0] ?? '',
     approvalDate: labelsFor(draft, 'violationPeriod')[0] ?? '',
-    diagnosisResult: buildDiagnosisResult(draft.answers),
     message,
   }
 }

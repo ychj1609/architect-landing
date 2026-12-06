@@ -1,16 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react'
 import type { DiagnosisOption, DiagnosisStep } from '../data/officeData'
 import {
-  architectLine,
   consultationForm,
   consultationSuccess,
   diagnosisSection,
   diagnosisSteps,
-  legalNotice,
   messageTemplate,
-  noteStepIds,
-  office,
-  summaryStepIds,
 } from '../data/officeData'
 import type { Answer, DeliveryResult } from '../lib/consultation'
 import {
@@ -39,7 +34,6 @@ export function Diagnosis() {
   const [multi, setMulti] = useState<Record<string, string[]>>({})
   const [validationRequested, setValidationRequested] = useState(false)
   const [resultVisible, setResultVisible] = useState(false)
-  const [openedAt, setOpenedAt] = useState<Date | null>(null)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [memo, setMemo] = useState('')
@@ -83,16 +77,7 @@ export function Diagnosis() {
     stepId: item.step.id,
     title: item.step.title,
     labels: item.options.map((option) => option.label),
-    checkpoints: item.options.map((option) => option.checkpoint),
   }))
-  const summarySteps = summaryStepIds.flatMap((id) => {
-    const found = selections.find((item) => item.step.id === id)
-    return found ? [found] : []
-  })
-  const notes = noteStepIds.flatMap((id) => {
-    const found = selections.find((item) => item.step.id === id)
-    return found?.options[0] ? [found] : []
-  })
   const missingSteps = validationRequested
     ? diagnosisSteps.filter((step) => idsFor(step).length === 0)
     : []
@@ -108,7 +93,6 @@ export function Diagnosis() {
       return
     }
     setValidationRequested(false)
-    setOpenedAt(new Date())
     setResultVisible(true)
     requestAnimationFrame(() => {
       document.getElementById('result')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -296,133 +280,36 @@ export function Diagnosis() {
           </button>
         </div>
 
-        {showResult && openedAt && (
+        {showResult && (
           <article
             id="result"
-            className="mt-10 scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_16px_40px_rgba(30,41,59,0.06)] print:mt-0 print:border-navy print:shadow-none sm:p-8"
+            className="mt-10 scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_16px_40px_rgba(30,41,59,0.06)] sm:p-8"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="max-w-3xl">
-                <p className="font-serif text-2xl font-semibold">{office.name}</p>
-                <p className="mt-1 text-lg">{architectLine}</p>
-                <h3 id="result-title" tabIndex={-1} className="mt-6 font-serif text-3xl font-semibold leading-snug">
-                  {diagnosisSection.result.title}
-                </h3>
-                <p className="mt-3 text-lg leading-relaxed text-slate-700">{diagnosisSection.result.lead}</p>
-                <p className="mt-2 text-base text-slate-600">
-                  {diagnosisSection.result.preparedAtLabel}: {formatKoreanDateTime(openedAt)}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="ml-auto inline-flex min-h-12 items-center justify-center rounded-lg border-2 border-navy px-4 py-2 text-base font-semibold text-navy hover:bg-navy hover:text-white print:hidden"
-              >
-                {diagnosisSection.result.printLabel}
-              </button>
-            </div>
-
-            <ol className="mt-8 space-y-4">
-              {summarySteps.map((item, index) => (
-                <li key={item.step.id} className="rounded-2xl border border-slate-200 bg-cream px-5 py-5">
-                  <p className="font-serif text-base font-semibold text-gold">
-                    {String(index + 1).padStart(2, '0')}
-                  </p>
-                  <h4 className="mt-1 font-serif text-xl font-semibold">{item.step.resultTitle}</h4>
-                  {item.options.length === 1 ? (
-                    <p className="mt-3 text-lg leading-relaxed text-slate-700">{item.options[0].checkpoint}</p>
-                  ) : (
-                    <ul className="mt-4 space-y-4">
-                      {item.options.map((option) => (
-                        <li key={option.id}>
-                          <p className="text-lg font-semibold">{option.label}</p>
-                          <p className="mt-1 text-lg leading-relaxed text-slate-700">{option.checkpoint}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {item.step.multiple && item.options.length > 1 && (
-                    <p className="mt-4 text-lg leading-relaxed text-gold-deep">
-                      {diagnosisSection.result.multiIssueNote}
-                    </p>
-                  )}
-                </li>
+            <h3 id="result-title" tabIndex={-1} className="font-serif text-3xl font-semibold leading-snug">
+              {diagnosisSection.summaryTitle}
+            </h3>
+            <p className="mt-3 text-lg leading-relaxed text-slate-700">{diagnosisSection.summaryLead}</p>
+            <dl className="mt-6 space-y-3 rounded-xl bg-paper px-4 py-4">
+              {answers.map((answer) => (
+                <div key={answer.stepId} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-3">
+                  <dt className="text-base text-slate-600">{answer.title}</dt>
+                  <dd className="text-lg font-medium">
+                    {answer.labels.join(messageTemplate.valueSeparator)}
+                  </dd>
+                </div>
               ))}
-            </ol>
-
-            {notes.length > 0 && (
-              <div className="mt-4 grid gap-4">
-                {notes.map((note) => (
-                  <div key={note.step.id} className="rounded-2xl bg-navy px-5 py-5 text-white">
-                    <h4 className="font-serif text-xl font-semibold">{note.step.resultTitle}</h4>
-                    <p className="mt-2 text-base font-semibold text-gold-fill">{note.options[0].label}</p>
-                    <p className="mt-3 text-lg leading-relaxed text-slate-100">{note.options[0].checkpoint}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="mt-8">
-              <h4 className="font-serif text-xl font-semibold">{diagnosisSection.result.documentsTitle}</h4>
-              <ul className="mt-4 space-y-3">
-                {diagnosisSection.result.documents.map((document) => (
-                  <li key={document} className="flex gap-3 text-lg leading-relaxed">
-                    <span className="mt-2.5 h-2.5 w-2.5 shrink-0 bg-gold-fill" aria-hidden />
-                    <span>{document}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-lg leading-relaxed text-slate-700">
-                {diagnosisSection.result.documentsNote}
-              </p>
-            </div>
-
-            {(name.trim() || phone.trim()) && (
-              <dl className="mt-8 hidden border-t border-slate-200 pt-5 print:block">
-                <div className="grid gap-1 sm:grid-cols-[9rem_1fr]">
-                  <dt className="text-slate-600">{consultationForm.nameLabel}</dt>
-                  <dd className="font-medium">{name.trim()}</dd>
-                </div>
-                <div className="mt-2 grid gap-1 sm:grid-cols-[9rem_1fr]">
-                  <dt className="text-slate-600">{consultationForm.phoneLabel}</dt>
-                  <dd className="font-medium">{phone.trim()}</dd>
-                </div>
-                {memo.trim() && (
-                  <div className="mt-2 grid gap-1 sm:grid-cols-[9rem_1fr]">
-                    <dt className="text-slate-600">{consultationForm.memoLabel}</dt>
-                    <dd className="whitespace-pre-wrap font-medium">{memo.trim()}</dd>
-                  </div>
-                )}
-              </dl>
-            )}
-
-            <p className="mt-8 border-t border-slate-200 pt-5 text-base leading-relaxed text-slate-700">
-              {legalNotice}
-            </p>
+            </dl>
 
             {phase !== 'done' ? (
               <form
                 id="consult-form"
-                className="mt-8 scroll-mt-32 border-t border-slate-200 pt-8 print:hidden"
+                className="mt-8 scroll-mt-32 border-t border-slate-200 pt-8"
                 onSubmit={onSubmit}
                 noValidate
                 aria-busy={phase === 'submitting'}
               >
                 <h4 className="font-serif text-2xl font-semibold">{consultationForm.title}</h4>
                 <p className="mt-2 text-lg leading-relaxed text-slate-700">{consultationForm.description}</p>
-                <div className="mt-5 rounded-xl bg-paper px-4 py-4">
-                  <p className="text-lg font-semibold">{consultationForm.summaryTitle}</p>
-                  <dl className="mt-3 space-y-3">
-                    {answers.map((answer) => (
-                      <div key={answer.title} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-3">
-                        <dt className="text-base text-slate-600">{answer.title}</dt>
-                        <dd className="text-lg font-medium">
-                          {answer.labels.join(messageTemplate.valueSeparator)}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
                 <div className="mt-5 grid gap-5">
                   <label className="block">
                     <span className="text-lg font-semibold">{consultationForm.nameLabel}</span>

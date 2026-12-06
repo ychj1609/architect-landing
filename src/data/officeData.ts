@@ -37,7 +37,7 @@ export const header = {
 export const hero = {
   badge: '서울 · 경기 북부(일산·파주·의정부 등) 현장 중심 실무',
   title:
-    '30년 경력의 정통 건축사가 건축설계 공사·해체감리부터 위반건축물 양성화까지 직접 검토합니다.',
+    '30년 실무 경험과 전통을 겸비한 전문 건축사가 건축설계 공사·해체감리부터 위반건축물 양성화까지 직접 검토합니다.',
   subtitle:
     '복잡한 행정 절차와 건축법 검토, 현장 경험이 풍부한 베테랑 건축사와 상의하세요. 1:1 맞춤 상담을 지원합니다.',
   primaryCta: '위반건축물 1분 자가진단 시작하기',
@@ -129,26 +129,13 @@ export const diagnosisSection = {
   eyebrow: '1분 자가진단',
   title: '위반건축물 1분 자가진단 & 상담 예약',
     description:
-    '소재지, 건물 유형, 해당 사항과 면적·사용승인일을 고르면 상담 전에 볼 점과 준비 서류를 안내합니다. 고르신 내용은 상담 신청에 자동으로 들어갑니다.',
-  incompletePrefix: '결과를 보려면 다음 항목을 선택해 주세요: ',
+    '소재지, 건물 유형, 해당 사항과 면적·실제 완공일을 고르시면 선택 내용이 상담 신청에 함께 들어갑니다.',
+  incompletePrefix: '상담 신청으로 이어가려면 다음 항목을 선택해 주세요: ',
   missingSingleHint: '※ 항목을 1개 선택해 주세요.',
   missingMultipleHint: '※ 해당 사항을 1개 이상 선택해 주세요.',
-  resultButton: '진단 결과 및 체크포인트 확인하기',
-  result: {
-    title: '진단 결과 및 체크포인트',
-    lead: '선택하신 지역·용도·유형을 기준으로, 상담 전에 먼저 확인할 내용입니다.',
-    printLabel: '결과지 인쇄하기',
-    preparedAtLabel: '안내 시점',
-    multiIssueNote: '함께 고르신 항목은 우선순위를 정해 같은 상담에서 이어서 검토합니다.',
-    documentsTitle: '기본 준비 서류',
-    documents: [
-      '건축물대장 표제부',
-      '건축물대장 전유부 (다세대·집합건물인 경우)',
-      '위반 부위가 보이는 현황 사진',
-    ],
-    documentsNote:
-      '서류가 아직 없어도 상담은 가능합니다. 건축물대장과 현황 사진이 있으면 검토가 빨라집니다.',
-  },
+  resultButton: '선택 내용 확인하고 상담 신청하기',
+  summaryTitle: '선택하신 내용',
+  summaryLead: '선택하신 현황을 바탕으로 대표 건축사가 직접 검토 후 상담해 드립니다.',
 }
 
 export const diagnosisSteps: DiagnosisStep[] = [
@@ -221,15 +208,9 @@ export const diagnosisSteps: DiagnosisStep[] = [
       },
       {
         id: 'neighborhood',
-        label: '근린생활시설',
+        label: '근린생활/주택',
         checkpoint:
-          '근린생활시설은 영업 중인 용도와 대장 용도가 다른 경우가 많습니다. 매매·임대차 전이라면 용도변경 또는 표시변경이 필요한지 먼저 가립니다.',
-      },
-      {
-        id: 'house',
-        label: '주택',
-        checkpoint:
-          '주택으로 적힌 건물은 대장의 세부 용도와 실제 사용 형태를 먼저 나눕니다. 단독·다가구·다세대 중 어디에 가까운지에 따라 검토 기준이 달라집니다.',
+          '근린생활/주택은 영업 중인 용도와 대장 용도가 다른 경우가 많습니다. 매매·임대차 전이라면 용도변경 또는 표시변경이 필요한지 먼저 가립니다.',
       },
     ],
   },
@@ -304,9 +285,9 @@ export const diagnosisSteps: DiagnosisStep[] = [
   {
     id: 'violationPeriod',
     stepLabel: 'Step 5',
-    title: '사용승인일',
-    hint: '건축물대장의 사용승인일을 기준으로 하나 선택해 주세요.',
-    resultTitle: '사용승인일에 대한 참고',
+    title: '실제 완공일',
+    hint: '실제 완공일 기준으로 하나 선택해 주세요.',
+    resultTitle: '실제 완공일에 대한 참고',
     multiple: false,
     options: [
       {
@@ -325,21 +306,15 @@ export const diagnosisSteps: DiagnosisStep[] = [
   },
 ]
 
-/** 결과 카드의 세 가지 검토 포인트로 쓰는 단계. 면적과 사용승인일은 참고 문구로 따로 보여 줍니다. */
-export const summaryStepIds = ['location', 'buildingUse', 'issues'] as const satisfies readonly StepId[]
-
-export const noteStepIds = ['scale', 'violationPeriod'] as const satisfies readonly StepId[]
-
 export const consultationForm = {
   title: '이 내용으로 상담 신청',
-  description: '위에서 고르신 진단 항목이 상담 내용에 함께 전달됩니다.',
+  description: '선택하신 내용이 상담 신청에 함께 전달됩니다.',
   nameLabel: '의뢰인 성함',
   namePlaceholder: '성함을 입력해 주세요',
   phoneLabel: '연락처',
   phonePlaceholder: '010-0000-0000',
-  memoLabel: '추가 메모',
+  memoLabel: '추가 문의사항',
   memoPlaceholder: '주소 동·호, 구청 통보 여부, 기타 궁금한 내용을 자유롭게 적어 주세요. 없으시면 비워 두셔도 됩니다.',
-  summaryTitle: '상담에 포함되는 진단 내용',
   submitLabel: '건축사에게 진단 내역 보내고 상담 신청하기',
   submittingLabel: '전송 중...',
   requiredHint: '성함과 연락처를 입력해 주세요.',
@@ -372,7 +347,7 @@ export const messageTemplate = {
   officePhone: '사무소 전화: {phone}',
   clientHeading: '[의뢰인]',
   diagnosisHeading: '[1분 자가진단]',
-  memoHeading: '[추가 메모]',
+  memoHeading: '[추가 문의사항]',
   emptyMemo: '(없음)',
   sentAt: '정리 시각: {sentAt}',
   fieldLine: '{label}: {value}',

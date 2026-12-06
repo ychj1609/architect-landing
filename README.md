@@ -21,7 +21,7 @@ npm run dev
 
 상담 신청은 `VITE_GOOGLE_SCRIPT_URL` 로 POST 합니다. 값이 있으면 그 전체 주소를 쓰고, 끝의 `/exec` 가 없으면 붙입니다. 비어 있으면 코드에 있는 기본 웹 앱 주소로 보냅니다.
 
-전송 본문은 `name`, `phone`, `location`, `buildingType`, `violationType`, `area`, `approvalDate`, `diagnosisResult`, `message` 키를 가진 JSON 문자열이며 `Content-Type: text/plain` 과 `no-cors` 를 사용합니다. 네트워크 오류가 나면 폼에 재시도 안내를 띄웁니다.
+전송 본문은 `name`, `phone`, `location`, `buildingType`, `violationType`, `area`, `approvalDate`, `message` 키를 가진 JSON 문자열이며 `Content-Type: text/plain` 과 `no-cors` 를 사용합니다. 네트워크 오류가 나면 폼에 재시도 안내를 띄웁니다.
 
 스크립트는 `google-apps-script/Code.gs` 입니다. 상담 내용이 쌓일 스프레드시트에서 Apps Script로 배포하고, 액세스 권한은 모든 사용자로 둡니다.
 
