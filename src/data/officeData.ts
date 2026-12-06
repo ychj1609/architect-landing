@@ -29,8 +29,8 @@ export const shareMeta = {
 
 export const header = {
   callLabel: '전화 상담',
-  diagnosisLabel: '1분 자가진단',
-  skipLabel: '1분 자가진단으로 이동',
+  diagnosisLabel: '5항목 간단상담',
+  skipLabel: '5항목 간단상담으로 이동',
   navLabel: '주요 이동',
 }
 
@@ -40,7 +40,7 @@ export const hero = {
     '30년 실무 경험과 전통을 겸비한 전문 건축사가 건축설계 공사·해체감리부터 위반건축물 양성화까지 직접 검토합니다.',
   subtitle:
     '복잡한 행정 절차와 건축법 검토, 현장 경험이 풍부한 베테랑 건축사와 상의하세요. 1:1 맞춤 상담을 지원합니다.',
-  primaryCta: '위반건축물 1분 자가진단 시작하기',
+  primaryCta: '5항목 간단상담',
   secondaryCta: '대표 건축사 직통 전화 연결',
   highlights: [
     '대표 건축사가 직접 검토합니다',
@@ -126,10 +126,9 @@ export type DiagnosisStep = {
 
 export const diagnosisSection = {
   id: 'diagnosis',
-  eyebrow: '1분 자가진단',
-  title: '위반건축물 1분 자가진단 & 상담 예약',
-    description:
-    '소재지, 건물 유형, 해당 사항과 면적·실제 완공일을 고르시면 선택 내용이 상담 신청에 함께 들어갑니다.',
+  eyebrow: '5항목 간단상담',
+  title: '5항목 간단상담',
+  description: '5가지 핵심 정보만 선택해 남겨주시면 대표 건축사가 검토 후 연락드립니다.',
   incompletePrefix: '상담 신청으로 이어가려면 다음 항목을 선택해 주세요: ',
   missingSingleHint: '※ 항목을 1개 선택해 주세요.',
   missingMultipleHint: '※ 해당 사항을 1개 이상 선택해 주세요.',
@@ -346,7 +345,7 @@ export const messageTemplate = {
   architect: '담당: {architectLine}',
   officePhone: '사무소 전화: {phone}',
   clientHeading: '[의뢰인]',
-  diagnosisHeading: '[1분 자가진단]',
+  diagnosisHeading: '[5항목 간단상담]',
   memoHeading: '[추가 문의사항]',
   emptyMemo: '(없음)',
   sentAt: '정리 시각: {sentAt}',

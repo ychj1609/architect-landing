@@ -187,7 +187,9 @@ export function Diagnosis() {
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <div className="print:hidden">
-          <p className="text-base font-semibold text-gold">{diagnosisSection.eyebrow}</p>
+          {diagnosisSection.eyebrow !== diagnosisSection.title && (
+            <p className="text-base font-semibold text-gold">{diagnosisSection.eyebrow}</p>
+          )}
           <div className="mt-3 h-0.5 w-12 bg-gold-fill" aria-hidden />
           <h2 className="mt-5 max-w-3xl font-serif text-3xl font-semibold leading-snug sm:text-4xl">
             {diagnosisSection.title}
